@@ -28,6 +28,7 @@ public class hiddenDropDown {
         for(WebElement op :options){
             System.out.println(op.getText());
         }
+
         driver.quit();
     }
 }
