@@ -36,19 +36,8 @@ public class DataPicker3 {
 
         return vmonth;
     }
-    public static void main(String[] args) throws InterruptedException {
-        WebDriver driver=new ChromeDriver();
-        driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(10));
-        driver.manage().window().maximize();
-        driver.get("https://web-locators-static-site-qa.vercel.app/Calendar");
-        driver.findElement(By.xpath("//div[@class='Calendar_section1']//button[@aria-label='Choose date']")).click();
-        Thread.sleep(2000);
+    static void selectdate(WebDriver driver,String year,String month,String day) throws InterruptedException {
 
-
-        String year="2027";
-        String month="January";
-        String day="23";
-        Thread.sleep(2000);
         driver.findElement(By.xpath("//button[@class=\"MuiButtonBase-root MuiIconButton-root MuiIconButton-sizeSmall css-1wjkg3\"]")).click();
         System.out.println("hello");
         List<WebElement> options=driver.findElements(By.xpath("//button[@type='button' and @class='PrivatePickersYear-yearButton css-m1gykc']"));
@@ -85,16 +74,31 @@ public class DataPicker3 {
         }
         Thread.sleep(2000);
         // date picker
-        for(int r=1;r<=6;r++){
-            for(int c=1;c<=7;c++){
-                WebElement element=driver.findElement(By.xpath("//div[@role=\"row\"]["+r+"]//div[@role=\"cell\"]["+c+"]"));
-                if(element.getText().equals(day)){
-                    element.click();
-                    break ;
-                }
+        List<WebElement> dates=driver.findElements(By.xpath("//div[@role=\"row\"]//div[@role=\"cell\"]"));
+        for(WebElement date:dates){
+            if(date.getText().equals(day)){
+                date.click();
+                break ;
             }
         }
         Thread.sleep(2000);
+
+    }
+    public static void main(String[] args) throws InterruptedException {
+        WebDriver driver=new ChromeDriver();
+        driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(10));
+        driver.manage().window().maximize();
+        driver.get("https://web-locators-static-site-qa.vercel.app/Calendar");
+        driver.findElement(By.xpath("//div[@class='Calendar_section1']//button[@aria-label='Choose date']")).click();
+        Thread.sleep(2000);
+
+
+        String year="2027";
+        String month="January";
+        String day="23";
+
+        selectdate(driver,year,month,day);
+
         driver.quit();
 
     }
