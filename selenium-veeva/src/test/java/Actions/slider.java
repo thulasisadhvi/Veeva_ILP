@@ -20,14 +20,14 @@ public class slider {
         //min_slider.getLocation().getX()
        // min_slider.getLocation().getY()
         Actions act=new Actions(driver);
-        act.dragAndDropBy(min_slider,900,2042).perform();
+        act.dragAndDropBy(min_slider,50,0).perform();
         System.out.println(min_slider.getLocation());
         Thread.sleep(2000);
-//        WebElement max_slider=driver.findElement(By.xpath("//div[@id='HTML7']//span[2]"));
-//        System.out.println(max_slider.getLocation());
-//        act.dragAndDropBy(max_slider,900,2042);
-//        System.out.println(max_slider.getLocation());
-//        Thread.sleep(2000);
+        WebElement max_slider=driver.findElement(By.xpath("//div[@id='HTML7']//span[2]"));
+        System.out.println(max_slider.getLocation());
+        act.dragAndDropBy(max_slider,20,0).perform();
+        System.out.println(max_slider.getLocation());
+        Thread.sleep(2000);
         driver.quit();
     }
 }
