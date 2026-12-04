@@ -7,6 +7,7 @@ class InsufficientFundsException extends Exception{
 }
 public class BankAccount {
     private String accNo;
+
     private double balance;
 
     BankAccount(String accNo, double balance) {
