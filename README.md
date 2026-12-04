@@ -1,5 +1,5 @@
 
-# Veeva SDET Preparation 🚀
+# Veeva SDET Preparation 
 
 This repository contains my preparation for the Veeva SDET (Software Development Engineer in Test) placement process.
 
