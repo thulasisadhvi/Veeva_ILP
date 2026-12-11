@@ -29,7 +29,7 @@ public class ExcelUtils {
                 Row row = sheet.getRow(r);
                 for (int c = 0; c < colCount; c++) {
                     Cell cell = (row != null) ? row.getCell(c) : null;
-                    data[r - 1][c] = (cell != null) ? formatter.formatCellValue(cell).trim() : "";
+                    data[r - 1][c] = (cell != null) ? formatter.formatCellValue(cell) : "";
                 }
             }
             return data;
