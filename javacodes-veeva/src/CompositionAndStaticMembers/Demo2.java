@@ -26,6 +26,9 @@ class Employee{
     Employee(){
         counter++;
     }
+    static  int getCount(){
+        return counter;
+    }
 }
 public class Demo2 {
     public static void main(String [] args){
