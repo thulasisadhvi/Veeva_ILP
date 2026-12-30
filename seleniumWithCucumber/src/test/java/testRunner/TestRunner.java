@@ -6,7 +6,7 @@ import org.junit.runner.RunWith;
 
 @RunWith(Cucumber.class)
 @CucumberOptions(
-        features = "/Users/thulasisadhvichodapuneedi/IdeaProjects/veeva/seleniumWithCucumber/src/test/java/Feature/products.feature",
+        features = "/Users/thulasisadhvichodapuneedi/IdeaProjects/veeva/seleniumWithCucumber/src/test/java/Feature/checkout.feature",
         glue = "stepDefinitions",
         dryRun = true,
         plugin = {"pretty"}
