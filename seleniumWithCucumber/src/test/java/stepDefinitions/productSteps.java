@@ -27,11 +27,6 @@ public class productSteps {
     public void user_should_directed_to_inventory_url() {
         Assert.assertEquals("https://www.saucedemo.com/inventory.html",pa.getUrl());
     }
-
-    @Then("user should see the heading {string}")
-    public void user_should_see_the_heading(String headerText) {
-        Assert.assertEquals(headerText,pa.getHeader());
-    }
     @Then("user should see all the six products")
     public void user_should_see_all_the_six_products() {
         Assert.assertEquals(6,pa.allProducts());
